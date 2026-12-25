@@ -4,8 +4,8 @@
 #include <iostream>
 #include <string>
 
-#include "data_reader.h"
-#include "models.h"
+#include "data_reader/data_reader.h"
+#include "models/models.h"
 
 namespace fs = std::filesystem;
 

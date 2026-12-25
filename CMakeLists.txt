@@ -29,12 +29,12 @@ FetchContent_MakeAvailable(pugixml spdlog)
 
 # Core library: data reader, problem models, and helpers
 add_library(evrp_core STATIC
-    src/data_reader.cpp
-    src/data_reader.h
-    src/models.cpp
-    src/models.h
-    src/helpers.cpp
-    src/helpers.h
+    src/data_reader/data_reader.cpp
+    src/data_reader/data_reader.h
+    src/models/models.cpp
+    src/models/models.h
+    src/helpers/helpers.cpp
+    src/helpers/helpers.h
 )
 
 target_include_directories(evrp_core PUBLIC

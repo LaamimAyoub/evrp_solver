@@ -1,6 +1,6 @@
 #include "data_reader.h"
 
-#include <models.h>
+#include "models/models.h"
 #include <spdlog/spdlog.h>
 
 #include <filesystem>
