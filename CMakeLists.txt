@@ -50,9 +50,9 @@ target_compile_definitions(evrp_core PUBLIC
     DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/data"
 )
 
-# Example executable target (uncomment once src/main.cpp is added):
-# add_executable(evrp_solver src/main.cpp)
-# target_link_libraries(evrp_solver PRIVATE evrp_core)
+# Executable target
+add_executable(evrp_solver src/main.cpp)
+target_link_libraries(evrp_solver PRIVATE evrp_core)
 
 # --- Clang-Format Setup ---
 find_program(CLANG_FORMAT_EXE clang-format)
