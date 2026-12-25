@@ -1,0 +1,709 @@
+<?xml version='1.0' encoding='utf-8'?>
+<instance>
+  <info>
+    <dataset>Dataset name</dataset>
+    <name>r102_21_25</name>
+  </info>
+  <network>
+    <nodes>
+      <node SchneiderId="d0" id="0" type="0">
+        <cx>35.0</cx>
+        <cy>35.0</cy>
+      </node>
+      <node SchneiderId="c3" id="1" type="1">
+        <cx>55.0</cx>
+        <cy>45.0</cy>
+      </node>
+      <node SchneiderId="c4" id="2" type="1">
+        <cx>55.0</cx>
+        <cy>20.0</cy>
+      </node>
+      <node SchneiderId="c1" id="3" type="1">
+        <cx>41.0</cx>
+        <cy>49.0</cy>
+      </node>
+      <node SchneiderId="c91" id="4" type="1">
+        <cx>15.0</cx>
+        <cy>19.0</cy>
+      </node>
+      <node SchneiderId="c98" id="5" type="1">
+        <cx>19.0</cx>
+        <cy>21.0</cy>
+      </node>
+      <node SchneiderId="c12" id="6" type="1">
+        <cx>50.0</cx>
+        <cy>35.0</cy>
+      </node>
+      <node SchneiderId="c30" id="7" type="1">
+        <cx>40.0</cx>
+        <cy>60.0</cy>
+      </node>
+      <node SchneiderId="c81" id="8" type="1">
+        <cx>55.0</cx>
+        <cy>54.0</cy>
+      </node>
+      <node SchneiderId="c64" id="9" type="1">
+        <cx>12.0</cx>
+        <cy>9.0</cy>
+      </node>
+      <node SchneiderId="c82" id="10" type="1">
+        <cx>15.0</cx>
+        <cy>47.0</cy>
+      </node>
+      <node SchneiderId="c84" id="11" type="1">
+        <cx>11.0</cx>
+        <cy>31.0</cy>
+      </node>
+      <node SchneiderId="c22" id="12" type="1">
+        <cx>45.0</cx>
+        <cy>10.0</cy>
+      </node>
+      <node SchneiderId="c16" id="13" type="1">
+        <cx>10.0</cx>
+        <cy>20.0</cy>
+      </node>
+      <node SchneiderId="c24" id="14" type="1">
+        <cx>65.0</cx>
+        <cy>35.0</cy>
+      </node>
+      <node SchneiderId="c21" id="15" type="1">
+        <cx>45.0</cx>
+        <cy>20.0</cy>
+      </node>
+      <node SchneiderId="c67" id="16" type="1">
+        <cx>67.0</cx>
+        <cy>5.0</cy>
+      </node>
+      <node SchneiderId="c65" id="17" type="1">
+        <cx>49.0</cx>
+        <cy>53.0</cy>
+      </node>
+      <node SchneiderId="c100" id="18" type="1">
+        <cx>18.0</cx>
+        <cy>18.0</cy>
+      </node>
+      <node SchneiderId="c26" id="19" type="1">
+        <cx>45.0</cx>
+        <cy>30.0</cy>
+      </node>
+      <node SchneiderId="c14" id="20" type="1">
+        <cx>15.0</cx>
+        <cy>10.0</cy>
+      </node>
+      <node SchneiderId="c60" id="21" type="1">
+        <cx>17.0</cx>
+        <cy>34.0</cy>
+      </node>
+      <node SchneiderId="c69" id="22" type="1">
+        <cx>37.0</cx>
+        <cy>47.0</cy>
+      </node>
+      <node SchneiderId="c18" id="23" type="1">
+        <cx>20.0</cx>
+        <cy>40.0</cy>
+      </node>
+      <node SchneiderId="c44" id="24" type="1">
+        <cx>11.0</cx>
+        <cy>14.0</cy>
+      </node>
+      <node SchneiderId="c19" id="25" type="1">
+        <cx>15.0</cx>
+        <cy>60.0</cy>
+      </node>
+      <node SchneiderId="s0" id="26" type="2">
+        <cx>35.0</cx>
+        <cy>35.0</cy>
+        <custom>
+          <cs_type>fast</cs_type>
+        </custom>
+      </node>
+      <node SchneiderId="s1" id="27" type="2">
+        <cx>61.0</cx>
+        <cy>37.0</cy>
+        <custom>
+          <cs_type>normal</cs_type>
+        </custom>
+      </node>
+      <node SchneiderId="s2" id="28" type="2">
+        <cx>74.0</cx>
+        <cy>39.0</cy>
+        <custom>
+          <cs_type>slow</cs_type>
+        </custom>
+      </node>
+      <node SchneiderId="s3" id="29" type="2">
+        <cx>47.0</cx>
+        <cy>57.0</cy>
+        <custom>
+          <cs_type>normal</cs_type>
+        </custom>
+      </node>
+      <node SchneiderId="s4" id="30" type="2">
+        <cx>57.0</cx>
+        <cy>65.0</cy>
+        <custom>
+          <cs_type>normal</cs_type>
+        </custom>
+      </node>
+      <node SchneiderId="s5" id="31" type="2">
+        <cx>29.0</cx>
+        <cy>59.0</cy>
+        <custom>
+          <cs_type>normal</cs_type>
+        </custom>
+      </node>
+      <node SchneiderId="s6" id="32" type="2">
+        <cx>34.0</cx>
+        <cy>71.0</cy>
+        <custom>
+          <cs_type>fast</cs_type>
+        </custom>
+      </node>
+      <node SchneiderId="s7" id="33" type="2">
+        <cx>22.0</cx>
+        <cy>58.0</cy>
+        <custom>
+          <cs_type>slow</cs_type>
+        </custom>
+      </node>
+      <node SchneiderId="s8" id="34" type="2">
+        <cx>7.0</cx>
+        <cy>61.0</cy>
+        <custom>
+          <cs_type>normal</cs_type>
+        </custom>
+      </node>
+      <node SchneiderId="s9" id="35" type="2">
+        <cx>18.0</cx>
+        <cy>41.0</cy>
+        <custom>
+          <cs_type>slow</cs_type>
+        </custom>
+      </node>
+      <node SchneiderId="s10" id="36" type="2">
+        <cx>5.0</cx>
+        <cy>39.0</cy>
+        <custom>
+          <cs_type>normal</cs_type>
+        </custom>
+      </node>
+      <node SchneiderId="s11" id="37" type="2">
+        <cx>14.0</cx>
+        <cy>20.0</cy>
+        <custom>
+          <cs_type>slow</cs_type>
+        </custom>
+      </node>
+      <node SchneiderId="s12" id="38" type="2">
+        <cx>0.0</cx>
+        <cy>26.0</cy>
+        <custom>
+          <cs_type>normal</cs_type>
+        </custom>
+      </node>
+      <node SchneiderId="s13" id="39" type="2">
+        <cx>24.0</cx>
+        <cy>25.0</cy>
+        <custom>
+          <cs_type>normal</cs_type>
+        </custom>
+      </node>
+      <node SchneiderId="s14" id="40" type="2">
+        <cx>26.0</cx>
+        <cy>6.0</cy>
+        <custom>
+          <cs_type>fast</cs_type>
+        </custom>
+      </node>
+      <node SchneiderId="s15" id="41" type="2">
+        <cx>34.0</cx>
+        <cy>20.0</cy>
+        <custom>
+          <cs_type>slow</cs_type>
+        </custom>
+      </node>
+      <node SchneiderId="s16" id="42" type="2">
+        <cx>41.0</cx>
+        <cy>5.0</cy>
+        <custom>
+          <cs_type>normal</cs_type>
+        </custom>
+      </node>
+      <node SchneiderId="s17" id="43" type="2">
+        <cx>50.0</cx>
+        <cy>9.0</cy>
+        <custom>
+          <cs_type>fast</cs_type>
+        </custom>
+      </node>
+      <node SchneiderId="s18" id="44" type="2">
+        <cx>61.0</cx>
+        <cy>14.0</cy>
+        <custom>
+          <cs_type>slow</cs_type>
+        </custom>
+      </node>
+      <node SchneiderId="s19" id="45" type="2">
+        <cx>62.0</cx>
+        <cy>21.0</cy>
+        <custom>
+          <cs_type>slow</cs_type>
+        </custom>
+      </node>
+      <node SchneiderId="s20" id="46" type="2">
+        <cx>74.0</cx>
+        <cy>30.0</cy>
+        <custom>
+          <cs_type>fast</cs_type>
+        </custom>
+      </node>
+    </nodes>
+    </network>
+  <fleet>
+    <vehicle_profile type="0">
+      <departure_node>d0</departure_node>
+      <arrival_node>d0</arrival_node>
+      <max_travel_time>230.0</max_travel_time>
+      <speed_factor>1.0</speed_factor>
+      <capacity>200.0</capacity>
+      <custom>
+        <consumption_rate>1.0</consumption_rate>
+        <battery_capacity>62.14</battery_capacity>
+        <charging_functions>
+          <function cs_type="fast">
+            <breakpoint>
+              <battery_level>0.0</battery_level>
+              <charging_time>0.0</charging_time>
+            </breakpoint>
+            <breakpoint>
+              <battery_level>52.819</battery_level>
+              <charging_time>9.15488316831683</charging_time>
+            </breakpoint>
+            <breakpoint>
+              <battery_level>59.033</battery_level>
+              <charging_time>11.517433663366337</charging_time>
+            </breakpoint>
+            <breakpoint>
+              <battery_level>62.14</battery_level>
+              <charging_time>15.061259405940593</charging_time>
+            </breakpoint>
+          </function>
+          <function cs_type="normal">
+            <breakpoint>
+              <battery_level>0.0</battery_level>
+              <charging_time>0.0</charging_time>
+            </breakpoint>
+            <breakpoint>
+              <battery_level>52.819</battery_level>
+              <charging_time>18.30976633663366</charging_time>
+            </breakpoint>
+            <breakpoint>
+              <battery_level>59.033</battery_level>
+              <charging_time>22.739548514851485</charging_time>
+            </breakpoint>
+            <breakpoint>
+              <battery_level>62.14</battery_level>
+              <charging_time>29.827199999999998</charging_time>
+            </breakpoint>
+          </function>
+          <function cs_type="slow">
+            <breakpoint>
+              <battery_level>0.0</battery_level>
+              <charging_time>0.0</charging_time>
+            </breakpoint>
+            <breakpoint>
+              <battery_level>52.819</battery_level>
+              <charging_time>37.2101702970297</charging_time>
+            </breakpoint>
+            <breakpoint>
+              <battery_level>59.033</battery_level>
+              <charging_time>45.47909702970297</charging_time>
+            </breakpoint>
+            <breakpoint>
+              <battery_level>62.14</battery_level>
+              <charging_time>60.24503762376237</charging_time>
+            </breakpoint>
+          </function>
+        </charging_functions>
+      </custom>
+    </vehicle_profile>
+  </fleet>
+  <requests>
+    <request id="0" node="0">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="26" node="26">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="27" node="27">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="28" node="28">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="29" node="29">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="30" node="30">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="31" node="31">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="32" node="32">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="33" node="33">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="34" node="34">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="35" node="35">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="36" node="36">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="37" node="37">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="38" node="38">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="39" node="39">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="40" node="40">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="41" node="41">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="42" node="42">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="43" node="43">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="44" node="44">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="45" node="45">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="46" node="46">
+      <service_time>0.0</service_time>
+      <demand>0.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>230.0</upper>
+      </tw>
+    </request>
+    <request id="1" node="1">
+      <service_time>10.0</service_time>
+      <demand>13.0</demand>
+      <tw>
+        <lower>28.0</lower>
+        <upper>38.0</upper>
+      </tw>
+    </request>
+    <request id="2" node="2">
+      <service_time>10.0</service_time>
+      <demand>19.0</demand>
+      <tw>
+        <lower>107.0</lower>
+        <upper>117.0</upper>
+      </tw>
+    </request>
+    <request id="3" node="3">
+      <service_time>10.0</service_time>
+      <demand>10.0</demand>
+      <tw>
+        <lower>36.0</lower>
+        <upper>46.0</upper>
+      </tw>
+    </request>
+    <request id="4" node="4">
+      <service_time>10.0</service_time>
+      <demand>1.0</demand>
+      <tw>
+        <lower>87.0</lower>
+        <upper>97.0</upper>
+      </tw>
+    </request>
+    <request id="5" node="5">
+      <service_time>10.0</service_time>
+      <demand>10.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>198.0</upper>
+      </tw>
+    </request>
+    <request id="6" node="6">
+      <service_time>10.0</service_time>
+      <demand>19.0</demand>
+      <tw>
+        <lower>177.0</lower>
+        <upper>187.0</upper>
+      </tw>
+    </request>
+    <request id="7" node="7">
+      <service_time>10.0</service_time>
+      <demand>21.0</demand>
+      <tw>
+        <lower>163.0</lower>
+        <upper>173.0</upper>
+      </tw>
+    </request>
+    <request id="8" node="8">
+      <service_time>10.0</service_time>
+      <demand>26.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>192.0</upper>
+      </tw>
+    </request>
+    <request id="9" node="9">
+      <service_time>10.0</service_time>
+      <demand>9.0</demand>
+      <tw>
+        <lower>111.0</lower>
+        <upper>121.0</upper>
+      </tw>
+    </request>
+    <request id="10" node="10">
+      <service_time>10.0</service_time>
+      <demand>16.0</demand>
+      <tw>
+        <lower>169.0</lower>
+        <upper>179.0</upper>
+      </tw>
+    </request>
+    <request id="11" node="11">
+      <service_time>10.0</service_time>
+      <demand>7.0</demand>
+      <tw>
+        <lower>96.0</lower>
+        <upper>106.0</upper>
+      </tw>
+    </request>
+    <request id="12" node="12">
+      <service_time>10.0</service_time>
+      <demand>18.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>193.0</upper>
+      </tw>
+    </request>
+    <request id="13" node="13">
+      <service_time>10.0</service_time>
+      <demand>19.0</demand>
+      <tw>
+        <lower>71.0</lower>
+        <upper>81.0</upper>
+      </tw>
+    </request>
+    <request id="14" node="14">
+      <service_time>10.0</service_time>
+      <demand>3.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>190.0</upper>
+      </tw>
+    </request>
+    <request id="15" node="15">
+      <service_time>10.0</service_time>
+      <demand>11.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>201.0</upper>
+      </tw>
+    </request>
+    <request id="16" node="16">
+      <service_time>10.0</service_time>
+      <demand>25.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>176.0</upper>
+      </tw>
+    </request>
+    <request id="17" node="17">
+      <service_time>10.0</service_time>
+      <demand>20.0</demand>
+      <tw>
+        <lower>68.0</lower>
+        <upper>78.0</upper>
+      </tw>
+    </request>
+    <request id="18" node="18">
+      <service_time>10.0</service_time>
+      <demand>17.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>195.0</upper>
+      </tw>
+    </request>
+    <request id="19" node="19">
+      <service_time>10.0</service_time>
+      <demand>17.0</demand>
+      <tw>
+        <lower>174.0</lower>
+        <upper>184.0</upper>
+      </tw>
+    </request>
+    <request id="20" node="20">
+      <service_time>10.0</service_time>
+      <demand>20.0</demand>
+      <tw>
+        <lower>157.0</lower>
+        <upper>167.0</upper>
+      </tw>
+    </request>
+    <request id="21" node="21">
+      <service_time>10.0</service_time>
+      <demand>3.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>201.0</upper>
+      </tw>
+    </request>
+    <request id="22" node="22">
+      <service_time>10.0</service_time>
+      <demand>6.0</demand>
+      <tw>
+        <lower>151.0</lower>
+        <upper>161.0</upper>
+      </tw>
+    </request>
+    <request id="23" node="23">
+      <service_time>10.0</service_time>
+      <demand>12.0</demand>
+      <tw>
+        <lower>0.0</lower>
+        <upper>204.0</upper>
+      </tw>
+    </request>
+    <request id="24" node="24">
+      <service_time>10.0</service_time>
+      <demand>18.0</demand>
+      <tw>
+        <lower>171.0</lower>
+        <upper>181.0</upper>
+      </tw>
+    </request>
+    <request id="25" node="25">
+      <service_time>10.0</service_time>
+      <demand>17.0</demand>
+      <tw>
+        <lower>48.0</lower>
+        <upper>58.0</upper>
+      </tw>
+    </request>
+  </requests>
+</instance>
