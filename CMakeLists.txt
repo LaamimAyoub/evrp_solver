@@ -71,6 +71,8 @@ add_library(evrp_ils STATIC
     src/solvers/ils/frvcp_forward_label.h
     src/solvers/ils/frvcp_highs.cpp
     src/solvers/ils/frvcp_highs.h
+    src/solvers/ils/heuristic_concentration.cpp
+    src/solvers/ils/heuristic_concentration.h
     src/solvers/ils/ils.cpp
     src/solvers/ils/ils.h
     src/solvers/ils/ils_solver.cpp

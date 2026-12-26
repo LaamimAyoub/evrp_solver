@@ -14,6 +14,8 @@ struct IlsConfig {
   int seed = 42;
   FrvcpMethod method = FrvcpMethod::FORWARD_LABELING;
   double highs_time_limit = 120.0;
+  bool enable_hc = true;
+  double hc_time_limit = 60.0;
 };
 
 using NodeSequence = std::vector<int>;

@@ -8,6 +8,7 @@
 #include "helpers/helpers.h"
 #include "solvers/ils/frvcp_forward_label.h"
 #include "solvers/ils/frvcp_highs.h"
+#include "solvers/ils/heuristic_concentration.h"
 #include "solvers/ils/ils.h"
 
 namespace solvers::ils {
@@ -324,9 +325,16 @@ models::Solution IlsSolver::solve() {
   spdlog::info("Running ILS solver...");
   models::Solution init_sol = initialization();
 
+  models::Omega omega;
   Ils ils(config, problem, *this);
-  models::Solution best_sol = ils.run(init_sol);
+  models::Solution best_sol =
+      ils.run(init_sol, config.enable_hc ? &omega : nullptr);
   best_sol.compute_metrics(problem);
+
+  if (config.enable_hc) {
+    best_sol = solve_heuristic_concentration(problem, omega, best_sol,
+                                             config.hc_time_limit, config.seed);
+  }
   return best_sol;
 }
 

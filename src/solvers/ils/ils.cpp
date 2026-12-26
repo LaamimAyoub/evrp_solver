@@ -43,9 +43,14 @@ bool Ils::has_customers(const models::Route& route) const {
   return false;
 }
 
-models::Solution Ils::run(models::Solution init_solution) {
+models::Solution Ils::run(models::Solution init_solution,
+                          models::Omega* omega) {
   spdlog::info("Running ILS with initial solution travel time: {:.2f}",
                get_total_time(init_solution));
+
+  if (omega != nullptr) {
+    omega->add_solution(init_solution, problem);
+  }
 
   auto current_sol = init_solution;
   auto best_sol = current_sol;
@@ -69,6 +74,10 @@ models::Solution Ils::run(models::Solution init_solution) {
 
     global_charging_improvement(perturbed_sol);
 
+    if (omega != nullptr) {
+      omega->add_solution(perturbed_sol, problem);
+    }
+
     if (get_total_time(perturbed_sol) < get_total_time(current_sol)) {
       current_sol = perturbed_sol;
     }
@@ -79,6 +88,10 @@ models::Solution Ils::run(models::Solution init_solution) {
           get_total_time(current_sol), get_total_time(best_sol));
       best_sol = current_sol;
     }
+  }
+
+  if (omega != nullptr) {
+    omega->add_solution(best_sol, problem);
   }
 
   spdlog::info("After {} iterations, final solution travel time: {:.2f}",

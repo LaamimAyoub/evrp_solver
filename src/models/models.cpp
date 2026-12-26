@@ -171,4 +171,69 @@ void Solution::compute_metrics(const Problem& problem) {
   travel_time = total_time - total_service_time;
 }
 
+std::vector<int> Omega::extract_sorted_customers(const Route& route,
+                                                 const Problem& problem) {
+  std::vector<int> customers;
+  for (const auto& rn : route) {
+    if (problem.all_nodes.at(rn.node_id)->type == 1) {
+      customers.push_back(rn.node_id);
+    }
+  }
+  std::sort(customers.begin(), customers.end());
+  customers.erase(std::unique(customers.begin(), customers.end()),
+                  customers.end());
+  return customers;
+}
+
+bool Omega::add_route(const Route& route, const Problem& problem) {
+  if (route.empty()) {
+    return false;
+  }
+
+  std::vector<int> customers = extract_sorted_customers(route, problem);
+  if (customers.empty()) {
+    return false;
+  }
+
+  double service_time = 0.0;
+  for (const auto& rn : route) {
+    const Node* node_ptr = problem.all_nodes.at(rn.node_id);
+    if (node_ptr->type == 1) {
+      service_time += node_ptr->service_time;
+    }
+  }
+  double travel_time = route.back().departure_time - service_time;
+
+  auto it = subset_to_index_.find(customers);
+  if (it == subset_to_index_.end()) {
+    size_t idx = entries_.size();
+    subset_to_index_.emplace(customers, idx);
+    entries_.push_back({route, std::move(customers), travel_time});
+    return true;
+  }
+
+  OmegaEntry& existing = entries_[it->second];
+  if (is_less(travel_time, existing.travel_time)) {
+    existing.route = route;
+    existing.travel_time = travel_time;
+    return true;
+  }
+  return false;
+}
+
+void Omega::add_solution(const Solution& solution, const Problem& problem) {
+  for (const auto& route : solution.routes) {
+    add_route(route, problem);
+  }
+}
+
+std::optional<size_t> Omega::find_index(
+    const std::vector<int>& sorted_customers) const {
+  auto it = subset_to_index_.find(sorted_customers);
+  if (it == subset_to_index_.end()) {
+    return std::nullopt;
+  }
+  return it->second;
+}
+
 }  // namespace models

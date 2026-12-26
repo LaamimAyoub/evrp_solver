@@ -18,7 +18,7 @@ namespace {
 void print_usage(const char* prog_name) {
   std::cout << "Usage: " << prog_name
             << " [instance] [--method forward|highs|both] [--iterations N]"
-               " [--seed S] [--output dir]\n";
+               " [--seed S] [--output dir] [--no-hc] [--hc-time-limit seconds]\n";
 }
 
 void run_and_report(const models::Problem& problem,
@@ -55,6 +55,8 @@ int main(int argc, char* argv[]) {
   std::string method = "both";
   int iterations = 100;
   int seed = 42;
+  bool enable_hc = true;
+  double hc_time_limit = 60.0;
   fs::path output_dir;
 
   for (int i = 1; i < argc; ++i) {
@@ -70,6 +72,10 @@ int main(int argc, char* argv[]) {
       seed = std::stoi(argv[++i]);
     } else if (arg == "--output" && i + 1 < argc) {
       output_dir = argv[++i];
+    } else if (arg == "--no-hc") {
+      enable_hc = false;
+    } else if (arg == "--hc-time-limit" && i + 1 < argc) {
+      hc_time_limit = std::stod(argv[++i]);
     } else if (!arg.empty() && arg[0] == '-') {
       spdlog::error("Unknown or incomplete option: {}", arg);
       print_usage(argv[0]);
@@ -90,6 +96,12 @@ int main(int argc, char* argv[]) {
     return 1;
   }
 
+  if (hc_time_limit <= 0.0) {
+    spdlog::error("Invalid --hc-time-limit {}. Must be positive.",
+                  hc_time_limit);
+    return 1;
+  }
+
   try {
     models::Problem problem =
         fs::exists(instance) ? read_problem(fs::path(instance))
@@ -106,6 +118,8 @@ int main(int argc, char* argv[]) {
       config.nb_iterations = iterations;
       config.seed = seed;
       config.method = solvers::ils::FrvcpMethod::FORWARD_LABELING;
+      config.enable_hc = enable_hc;
+      config.hc_time_limit = hc_time_limit;
       run_and_report(problem, config, "FORWARD_LABELING", "_forward",
                      output_dir);
     }
@@ -115,6 +129,8 @@ int main(int argc, char* argv[]) {
       config.nb_iterations = iterations;
       config.seed = seed;
       config.method = solvers::ils::FrvcpMethod::HIGHS_SOLVER;
+      config.enable_hc = enable_hc;
+      config.hc_time_limit = hc_time_limit;
       run_and_report(problem, config, "HIGHS_SOLVER", "_highs", output_dir);
     }
   } catch (const std::exception& e) {

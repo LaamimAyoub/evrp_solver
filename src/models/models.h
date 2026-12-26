@@ -1,6 +1,8 @@
 #ifndef MODELS_H
 #define MODELS_H
 
+#include <cstddef>
+#include <optional>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -96,7 +98,39 @@ struct Solution {
   void compute_metrics(const Problem &problem);
 };
 
+struct VectorIntHash {
+  size_t operator()(const std::vector<int> &v) const noexcept {
+    size_t seed = 0;
+    for (int x : v) {
+      size_t h = std::hash<int>{}(x);
+      seed ^= h + 0x9e3779b9 + (seed << 6) + (seed >> 2);
+    }
+    return seed;
+  }
+};
+
+struct OmegaEntry {
+  Route route;
+  std::vector<int> customers;  // sorted unique customer IDs (type == 1)
+  double travel_time = 0.0;    // route.back().departure_time - sum(service_time)
+};
+
 struct Omega {
+  std::vector<OmegaEntry> entries_;
+  std::unordered_map<std::vector<int>, size_t, VectorIntHash> subset_to_index_;
+
+  static std::vector<int> extract_sorted_customers(const Route &route,
+                                                   const Problem &problem);
+
+  // Returns true if the route was newly inserted or replaced a dominated route.
+  bool add_route(const Route &route, const Problem &problem);
+  void add_solution(const Solution &solution, const Problem &problem);
+
+  std::optional<size_t> find_index(
+      const std::vector<int> &sorted_customers) const;
+  size_t size() const { return entries_.size(); }
+  bool empty() const { return entries_.empty(); }
+  const std::vector<OmegaEntry> &entries() const { return entries_; }
 };  // The set omega that groups routes generated in the ils phase.
 
 }  // namespace models

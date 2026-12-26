@@ -13,7 +13,8 @@ class Ils {
   explicit Ils(const IlsConfig& config, const models::Problem& problem,
                const IlsSolver& solver);
 
-  models::Solution run(models::Solution init_solution);
+  models::Solution run(models::Solution init_solution,
+                       models::Omega* omega = nullptr);
   std::optional<models::Solution> relocate(const models::Solution& solution);
   std::optional<models::Solution> two_opt(const models::Solution& solution);
   models::Solution perturb(const models::Solution& solution);
