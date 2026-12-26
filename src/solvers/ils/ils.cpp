@@ -21,10 +21,17 @@ double Ils::get_route_time(const models::Route& route) const {
 
 double Ils::get_total_time(const models::Solution& sol) const {
   double total = 0.0;
+  double service_time = 0.0;
   for (const auto& r : sol.routes) {
     total += get_route_time(r);
+    for (const auto& node : r) {
+      const models::Node* node_ptr = problem.all_nodes.at(node.node_id);
+      if (node_ptr->type == 1) {
+        service_time += node_ptr->service_time;
+      }
+    }
   }
-  return total;
+  return total - service_time;
 }
 
 bool Ils::has_customers(const models::Route& route) const {
@@ -37,7 +44,7 @@ bool Ils::has_customers(const models::Route& route) const {
 }
 
 models::Solution Ils::run(models::Solution init_solution) {
-  spdlog::info("Running ILS with initial solution time: {:.2f}",
+  spdlog::info("Running ILS with initial solution travel time: {:.2f}",
                get_total_time(init_solution));
 
   auto current_sol = init_solution;
@@ -45,8 +52,8 @@ models::Solution Ils::run(models::Solution init_solution) {
 
   for (int i = 0; i < config.nb_iterations; ++i) {
     if ((i + 1) % 10 == 0 || i == 0) {
-      spdlog::info("ILS Iteration {}/{}. Current best time: {:.2f}", i + 1,
-                   config.nb_iterations, get_total_time(best_sol));
+      spdlog::info("ILS Iteration {}/{}. Current best travel time: {:.2f}",
+                   i + 1, config.nb_iterations, get_total_time(best_sol));
     }
 
     auto perturbed_sol = perturb(current_sol);
@@ -74,7 +81,7 @@ models::Solution Ils::run(models::Solution init_solution) {
     }
   }
 
-  spdlog::info("After {} iterations, final solution time: {:.2f}",
+  spdlog::info("After {} iterations, final solution travel time: {:.2f}",
                config.nb_iterations, get_total_time(best_sol));
 
   return best_sol;

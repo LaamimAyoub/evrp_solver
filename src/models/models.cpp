@@ -143,4 +143,32 @@ double ChargingFunction::get_right_hand_derivative(double y) const {
          (p2.battery_level - p1.battery_level);
 }
 
+void Solution::compute_metrics(const Problem& problem) {
+  total_time = 0.0;
+  total_service_time = 0.0;
+  total_charging_time = 0.0;
+  total_distance = 0.0;
+
+  for (const auto& route : routes) {
+    if (route.empty()) continue;
+
+    total_time += route.back().departure_time;
+
+    for (const auto& node : route) {
+      const Node* node_ptr = problem.all_nodes.at(node.node_id);
+      if (node_ptr->type == 1) {
+        total_service_time += node_ptr->service_time;
+      }
+      total_charging_time += node.charging_time;
+    }
+
+    for (size_t i = 0; i < route.size() - 1; ++i) {
+      total_distance +=
+          problem.distance(route[i].node_id, route[i + 1].node_id);
+    }
+  }
+
+  travel_time = total_time - total_service_time;
+}
+
 }  // namespace models

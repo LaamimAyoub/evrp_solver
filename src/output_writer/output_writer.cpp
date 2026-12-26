@@ -24,8 +24,14 @@ void OutputWriter::write_results(const models::Solution& best_sol,
   std::ofstream summary_file(output_dir / (base_name + "_summary.txt"));
   if (summary_file.is_open()) {
     summary_file << "Problem: " << problem.name << "\n";
+    summary_file << "Travel Time: " << std::fixed << std::setprecision(2)
+                 << stats.travel_time << "\n";
     summary_file << "Total Time: " << std::fixed << std::setprecision(2)
                  << stats.total_time << "\n";
+    summary_file << "Total Service Time: " << std::fixed << std::setprecision(2)
+                 << stats.total_service_time << "\n";
+    summary_file << "Total Charging Time: " << std::fixed
+                 << std::setprecision(2) << stats.total_charging_time << "\n";
     summary_file << "Total Distance: " << std::fixed << std::setprecision(2)
                  << stats.total_distance << "\n";
     summary_file << "Number of Vehicles: " << stats.num_vehicles << "\n";
@@ -66,10 +72,20 @@ void OutputWriter::write_results(const models::Solution& best_sol,
 SolutionStats OutputWriter::get_solution_stats(const models::Solution& best_sol,
                                                const models::Problem& problem) {
   double total_time = 0.0;
+  double total_service_time = 0.0;
+  double total_charging_time = 0.0;
   double total_distance = 0.0;
   for (const auto& route : best_sol.routes) {
     if (!route.empty()) {
       total_time += route.back().departure_time;
+
+      for (const auto& node : route) {
+        const models::Node* node_ptr = problem.all_nodes.at(node.node_id);
+        if (node_ptr->type == 1) {
+          total_service_time += node_ptr->service_time;
+        }
+        total_charging_time += node.charging_time;
+      }
 
       for (size_t i = 0; i < route.size() - 1; ++i) {
         total_distance +=
@@ -77,7 +93,13 @@ SolutionStats OutputWriter::get_solution_stats(const models::Solution& best_sol,
       }
     }
   }
-  return {total_time, total_distance, static_cast<int>(best_sol.routes.size())};
+  double travel_time = total_time - total_service_time;
+  return {travel_time,
+          total_time,
+          total_service_time,
+          total_charging_time,
+          total_distance,
+          static_cast<int>(best_sol.routes.size())};
 }
 
 }  // namespace output_writer

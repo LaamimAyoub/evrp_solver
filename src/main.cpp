@@ -34,7 +34,8 @@ void run_and_report(const models::Problem& problem,
       output_writer::OutputWriter::get_solution_stats(sol, problem);
 
   std::cout << "[" << label << "] " << std::fixed << std::setprecision(2)
-            << "Total Time: " << stats.total_time
+            << "Travel Time: " << sol.travel_time
+            << " | Total Time: " << stats.total_time
             << " | Total Distance: " << stats.total_distance
             << " | Vehicles: " << stats.num_vehicles
             << " | Exec: " << elapsed.count() << "s\n";

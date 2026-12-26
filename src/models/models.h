@@ -87,6 +87,13 @@ using Route = std::vector<RouteNode>;
 
 struct Solution {
   std::vector<Route> routes;
+  double travel_time = 0.0;          // Primary objective (without service time)
+  double total_time = 0.0;           // Total route time (including service time)
+  double total_service_time = 0.0;   // Sum of customer service times
+  double total_charging_time = 0.0;  // Sum of charging times
+  double total_distance = 0.0;       // Total distance
+
+  void compute_metrics(const Problem &problem);
 };
 
 struct Omega {

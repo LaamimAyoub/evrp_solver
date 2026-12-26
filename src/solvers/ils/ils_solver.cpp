@@ -316,6 +316,7 @@ models::Solution IlsSolver::initialization() const {
   std::vector<models::Route> split_routes = splitting_procedure(greedy_tsp_sol);
 
   models::Solution sol{split_routes};
+  sol.compute_metrics(problem);
   return sol;
 }
 
@@ -325,6 +326,7 @@ models::Solution IlsSolver::solve() {
 
   Ils ils(config, problem, *this);
   models::Solution best_sol = ils.run(init_sol);
+  best_sol.compute_metrics(problem);
   return best_sol;
 }
 
