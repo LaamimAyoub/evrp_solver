@@ -34,6 +34,8 @@ std::optional<models::Route> solve_frvcp_highs(const models::Problem& problem,
 
   Highs highs;
   highs.setOptionValue("output_flag", false);
+  highs.setOptionValue("threads", 1);
+  highs.setOptionValue("parallel", "off");
   highs.setOptionValue("time_limit", time_limit);
   highs.setOptionValue("mip_feasibility_tolerance", 1e-7);
   highs.setOptionValue("primal_feasibility_tolerance", 1e-7);

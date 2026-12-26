@@ -64,6 +64,8 @@ models::Solution solve_heuristic_concentration(
   // 2. Configure HiGHS and build Set Partitioning MILP in CSC format
   Highs highs;
   highs.setOptionValue("output_flag", false);
+  highs.setOptionValue("threads", 1);
+  highs.setOptionValue("parallel", "off");
   highs.setOptionValue("time_limit", time_limit);
   highs.setOptionValue("mip_feasibility_tolerance", 1e-7);
   highs.setOptionValue("primal_feasibility_tolerance", 1e-7);
