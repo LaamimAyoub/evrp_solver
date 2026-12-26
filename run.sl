@@ -2,7 +2,7 @@
 #SBATCH --partition=mediumq
 #SBATCH --job-name="evrp_solvers"
 #SBATCH --nodes=1
-#SBATCH --cpus-per-task=60
+#SBATCH --cpus-per-task=36
 #SBATCH -o %x-%j.out
 #SBATCH -e %x-%j.err
 #SBATCH --mail-user="ayoublaamim1996@gmail.com"
