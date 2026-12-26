@@ -10,7 +10,7 @@ namespace solvers::ils {
 enum class FrvcpMethod { FORWARD_LABELING, HIGHS_SOLVER };
 
 struct IlsConfig {
-  int nb_iterations = 100;
+  int nb_iterations = 1000;
   int seed = 42;
   FrvcpMethod method = FrvcpMethod::FORWARD_LABELING;
   double highs_time_limit = 120.0;
