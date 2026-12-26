@@ -31,8 +31,16 @@ echo "Compiler: $CXX ($("$CXX" --version | head -n 1))"
 echo "CMake: $(cmake --version | head -n 1)"
 
 # Build the project (Release mode, evrp_solver target only)
+# If dependencies were pre-fetched into build/_deps on the login node, stay offline.
 echo "--- Building Project ---"
-cmake -G Ninja -S "$WORK_DIR" -B "$WORK_DIR/build" -DCMAKE_BUILD_TYPE=Release
+CMAKE_ARGS=(-G Ninja -S "$WORK_DIR" -B "$WORK_DIR/build" -DCMAKE_BUILD_TYPE=Release)
+if [ -d "$WORK_DIR/build/_deps/pugixml-src" ] && \
+   [ -d "$WORK_DIR/build/_deps/spdlog-src" ] && \
+   [ -d "$WORK_DIR/build/_deps/highs-src" ]; then
+    echo "Pre-fetched dependencies found in build/_deps; configuring with FETCHCONTENT_UPDATES_DISCONNECTED=ON"
+    CMAKE_ARGS+=(-DFETCHCONTENT_UPDATES_DISCONNECTED=ON)
+fi
+cmake "${CMAKE_ARGS[@]}"
 cmake --build "$WORK_DIR/build" --target evrp_solver -j "$THREADS"
 
 # Run the 480-run parallel batch (120 Montoya instances x 4 cases)
