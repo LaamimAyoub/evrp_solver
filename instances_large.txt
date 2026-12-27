@@ -1,14 +1,3 @@
-tc0c160s16cf2.xml
-tc0c160s16cf4.xml
-tc0c160s16ct2.xml
-tc0c160s16ct4.xml
-tc0c160s24cf2.xml
-tc0c160s24cf4.xml
-tc0c160s24ct2.xml
-tc0c160s24ct4.xml
-tc1c160s16cf0.xml
-tc1c160s16cf3.xml
-tc1c160s16ct0.xml
 tc1c160s16ct3.xml
 tc1c160s24cf0.xml
 tc1c160s24cf3.xml
