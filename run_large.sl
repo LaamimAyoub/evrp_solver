@@ -1,11 +1,12 @@
 #!/bin/bash
-#SBATCH --partition=mediumq
+#SBATCH --partition=longq
 #SBATCH --job-name="evrp_large"
 #SBATCH --nodes=1
-#SBATCH --cpus-per-task=30
+#SBATCH --cpus-per-task=10
 #SBATCH -o %x-%j.out
 #SBATCH -e %x-%j.err
 #SBATCH --mail-user="ayoublaamim1996@gmail.com"
+#SBATCH --mem=180G
 
 set -euo pipefail
 
