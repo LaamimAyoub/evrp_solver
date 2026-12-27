@@ -6,7 +6,7 @@
 #SBATCH -o %x-%j.out
 #SBATCH -e %x-%j.err
 #SBATCH --mail-user="ayoublaamim1996@gmail.com"
-#SBATCH --mem=180G
+#SBATCH --mem=64G
 
 set -euo pipefail
 
