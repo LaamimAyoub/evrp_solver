@@ -28,6 +28,7 @@ struct Pwlf {
 
   double evaluate(double y) const;
   double get_right_hand_derivative(double y) const;
+  bool dominates(const Pwlf& other) const;
 };
 
 double time_window_adjustment(const double& t, const models::Node* n);

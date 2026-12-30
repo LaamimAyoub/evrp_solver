@@ -11,6 +11,37 @@
 
 namespace solvers::ils {
 
+namespace {
+
+void clip_to_max_time(Pwlf& fk, double max_time) {
+  if (fk.points.empty()) return;
+  if (is_greater(fk.points.front().t, max_time)) {
+    fk.points.clear();
+    return;
+  }
+  for (size_t i = 1; i < fk.points.size(); ++i) {
+    if (is_greater(fk.points[i].t, max_time)) {
+      const auto& p_prev = fk.points[i - 1];
+      const auto& p_curr = fk.points[i];
+      double denom = p_curr.t - p_prev.t;
+      double y_clip = p_prev.y;
+      if (is_greater(denom, 0.0)) {
+        double ratio = (max_time - p_prev.t) / denom;
+        y_clip = p_prev.y + ratio * (p_curr.y - p_prev.y);
+      }
+      fk.points.resize(i);
+      double y_rounded = round_to(y_clip, 7);
+      double t_rounded = round_to(max_time, 7);
+      if (!is_equal(fk.points.back().y, y_rounded)) {
+        fk.points.push_back({y_rounded, t_rounded});
+      }
+      return;
+    }
+  }
+}
+
+}  // namespace
+
 double Pwlf::evaluate(double y) const {
   if (points.empty()) {
     return 0.0;
@@ -67,6 +98,37 @@ double Pwlf::get_right_hand_derivative(double y) const {
   }
 
   return (p2.t - p1.t) / (p2.y - p1.y);
+}
+
+bool Pwlf::dominates(const Pwlf& other) const {
+  if (points.empty()) return false;
+  if (other.points.empty()) return true;
+
+  double a_min = points.front().y;
+  double a_max = points.back().y;
+  double b_min = other.points.front().y;
+  double b_max = other.points.back().y;
+
+  // Explicit domain check because evaluate() clamps outside [front().y, back().y]
+  if (is_greater(a_min, b_min) || is_less(a_max, b_max)) {
+    return false;
+  }
+
+  for (const auto& p : other.points) {
+    if (is_greater(evaluate(p.y), p.t)) {
+      return false;
+    }
+  }
+
+  for (const auto& p : points) {
+    if (is_greater(p.y, b_min) && is_less(p.y, b_max)) {
+      if (is_greater(p.t, other.evaluate(p.y))) {
+        return false;
+      }
+    }
+  }
+
+  return true;
 }
 
 double time_window_adjustment(const double& t, const models::Node* n) {
@@ -306,6 +368,7 @@ Pwlf Frvcp::compute_fk_charging_station(const Pwlf& fk_1,
     }
   }
 
+  clip_to_max_time(fk, this->problem_ptr->fleet.max_travel_time);
   return fk;
 }
 

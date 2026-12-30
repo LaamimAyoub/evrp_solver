@@ -111,7 +111,10 @@ void Ils::global_charging_improvement(models::Solution& solution) {
         stripped.push_back(node);
       }
     }
-    auto optimized = solver.optimize_charging(stripped);
+    auto optimized = solver.simple_solve(stripped);
+    if (!optimized) {
+      optimized = solver.optimize_charging(stripped);
+    }
     if (optimized) {
       route = *optimized;
       optimized_count++;

@@ -2,7 +2,6 @@
 
 #include <optional>
 #include <unordered_map>
-#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -21,7 +20,6 @@ struct ForwardLabel {
   double cumulative_demand;
   double cumulative_distance;
   Pwlf fk;
-  std::unordered_set<int> Uf;
 };
 
 using ForwardLabels = std::vector<ForwardLabel>;

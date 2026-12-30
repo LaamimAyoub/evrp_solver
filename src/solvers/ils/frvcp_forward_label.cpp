@@ -4,7 +4,6 @@
 #include <spdlog/spdlog.h>
 
 #include <algorithm>
-#include <deque>
 #include <limits>
 
 #include "helpers/helpers.h"
@@ -12,6 +11,24 @@
 namespace solvers::ils {
 
 namespace {
+
+bool insert_if_nondominated(ForwardLabels& labels, ForwardLabel&& candidate) {
+  // Reject candidate if any existing label dominates it (also handles equal
+  // PWLFs safely).
+  for (const auto& existing : labels) {
+    if (existing.fk.dominates(candidate.fk)) {
+      return false;
+    }
+  }
+  // Remove any existing labels dominated by candidate.
+  labels.erase(std::remove_if(labels.begin(), labels.end(),
+                              [&](const ForwardLabel& existing) {
+                                return candidate.fk.dominates(existing.fk);
+                              }),
+               labels.end());
+  labels.push_back(std::move(candidate));
+  return true;
+}
 
 Frvcp define_frvcp(const models::Problem& problem, const models::Route& route) {
   Frvcp frvcp = {route};
@@ -143,31 +160,124 @@ std::unordered_map<int, ForwardLabels> Frvcp::build_forward_labels() {
   int label_id = 0;
 
   std::unordered_map<int, ForwardLabels> forward_labels;
+  if (original_route.empty()) {
+    return forward_labels;
+  }
+
   ForwardLabel depot_label = init_depot_label();
   depot_label.label_id = label_id++;
-
-  std::deque<ForwardLabel> unextended_labels;
-  unextended_labels.push_back(depot_label);
   forward_labels[this->source].push_back(std::move(depot_label));
 
-  while (!unextended_labels.empty()) {
-    ForwardLabel current_label = std::move(unextended_labels.front());
-    unextended_labels.pop_front();
+  const double B = this->problem_ptr->fleet.battery_capacity;
+  const double max_t = this->problem_ptr->fleet.max_travel_time;
 
-    int current_node = current_label.current_node_id;
+  for (size_t i = 0; i + 1 < original_route.size(); ++i) {
+    const int u = original_route[i].node_id;
+    const int v = original_route[i + 1].node_id;
 
-    if (this->forward_adj.find(current_node) !=
-        this->forward_adj.end())  // check that the current node has labels.
-    {
-      for (const int& next_node : this->forward_adj.at(current_node)) {
-        ForwardLabel new_label =
-            extend_label(current_label, current_node, next_node, label_id++);
-        if (check_label_feasible(new_label)) {
-          unextended_labels.push_back(new_label);
-          forward_labels[next_node].push_back(std::move(new_label));
+    auto it_u = forward_labels.find(u);
+    if (it_u == forward_labels.end() || it_u->second.empty()) {
+      break;
+    }
+
+    auto it_adj = this->forward_adj.find(u);
+    if (it_adj == this->forward_adj.end()) {
+      break;
+    }
+
+    const ForwardLabels& curr_labels = it_u->second;
+
+    double max_soc_u = 0.0;
+    double min_time_u = std::numeric_limits<double>::infinity();
+    for (const auto& label : curr_labels) {
+      max_soc_u = std::max(max_soc_u, label.fk.points.back().y);
+      min_time_u = std::min(min_time_u, label.fk.points.front().t);
+    }
+
+    const models::Node* v_node = this->all_nodes.at(v);
+    const double v_time_limit = std::min(v_node->upper_tw, max_t);
+
+    ForwardLabels next_layer_labels;
+
+    for (int adj_node : it_adj->second) {
+      if (adj_node == v) {
+        // Case 1: Direct edge u -> v
+        auto [e_uv, t_uv] = get_energy_and_time(u, v);
+        for (const auto& label : curr_labels) {
+          if (is_greater(e_uv, label.fk.points.back().y) ||
+              is_greater(label.fk.points.front().t + t_uv, v_time_limit)) {
+            continue;
+          }
+          ForwardLabel new_label = extend_label(label, u, v, label_id++);
+          if (check_label_feasible(new_label)) {
+            insert_if_nondominated(next_layer_labels, std::move(new_label));
+          }
+        }
+      } else {
+        // Case 2: Virtual CS edge u -> adj_node -> v
+        auto [e_to_cs, t_to_cs] = get_energy_and_time(u, adj_node);
+        auto [e_from_cs, t_from_cs] = get_energy_and_time(adj_node, v);
+        const models::Node* cs_node = this->all_nodes.at(adj_node);
+        const double cs_time_limit = std::min(cs_node->upper_tw, max_t);
+
+        if (is_greater(e_to_cs, max_soc_u) || is_greater(e_from_cs, B)) {
+          continue;
+        }
+        if (is_greater(min_time_u + t_to_cs, cs_time_limit)) {
+          continue;
+        }
+        if (is_greater(min_time_u + t_to_cs + t_from_cs, v_time_limit)) {
+          continue;
+        }
+
+        ForwardLabels cs_labels;
+        for (const auto& label : curr_labels) {
+          if (is_greater(e_to_cs, label.fk.points.back().y)) {
+            continue;
+          }
+          if (is_greater(label.fk.points.front().t + t_to_cs, cs_time_limit)) {
+            continue;
+          }
+          if (is_greater(label.fk.points.front().t + t_to_cs + t_from_cs,
+                         v_time_limit)) {
+            continue;
+          }
+          ForwardLabel cs_label = extend_label(label, u, adj_node, label_id++);
+          if (check_label_feasible(cs_label)) {
+            insert_if_nondominated(cs_labels, std::move(cs_label));
+          }
+        }
+
+        if (cs_labels.empty()) {
+          continue;
+        }
+
+        // Keep surviving CS labels for backtracking via parent_label_id.
+        auto& stored_cs_labels = forward_labels[adj_node];
+        stored_cs_labels = std::move(cs_labels);
+
+        for (const auto& cs_label : stored_cs_labels) {
+          if (is_greater(e_from_cs, cs_label.fk.points.back().y)) {
+            continue;
+          }
+          if (is_greater(cs_label.fk.points.front().t + t_from_cs,
+                         v_time_limit)) {
+            continue;
+          }
+          ForwardLabel v_label =
+              extend_label(cs_label, adj_node, v, label_id++);
+          if (check_label_feasible(v_label)) {
+            insert_if_nondominated(next_layer_labels, std::move(v_label));
+          }
         }
       }
     }
+
+    if (next_layer_labels.empty()) {
+      break;
+    }
+
+    forward_labels[v] = std::move(next_layer_labels);
   }
 
   return forward_labels;
@@ -379,6 +489,9 @@ std::optional<models::Route> Frvcp::solve_frvcp() {
 
 std::optional<models::Route> solve_frvcp_forward_label(
     const models::Problem& problem, const models::Route& route) {
+  if (route.size() < 2) {
+    return std::nullopt;
+  }
   spdlog::debug("Applying the forward labeling algorithm");
   Frvcp frvcp = define_frvcp(problem, route);
   return frvcp.solve_frvcp();
